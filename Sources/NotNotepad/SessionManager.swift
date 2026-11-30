@@ -14,7 +14,7 @@ final class SessionManager {
 
     private init() {
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        store = SessionStore(directory: support.appendingPathComponent("io.github.gyuwon.notepad/Session"))
+        store = SessionStore(directory: support.appendingPathComponent("io.github.gyuwon.notnotepad/Session"))
 
         let center = NotificationCenter.default
         for name in [NSWindow.willCloseNotification, NSWindow.didBecomeKeyNotification, NSWindow.didEndLiveResizeNotification] {

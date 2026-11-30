@@ -1,5 +1,5 @@
 #!/usr/bin/env swift
-// Draws the Notepad app icon with CoreGraphics and builds AppIcon.icns.
+// Draws the Not Notepad app icon with CoreGraphics and builds AppIcon.icns.
 //
 // Usage:
 //   swift scripts/make-icon.swift <output-dir> [--keep-iconset] [--preview <preview-dir>]

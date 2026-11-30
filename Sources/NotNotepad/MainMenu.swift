@@ -3,7 +3,7 @@ import AppKit
 /// Builds the menu bar: Notepad's File, Edit, Format, View and Help menus,
 /// with macOS shortcuts (Command instead of Ctrl) and Notepad's function keys.
 enum MainMenu {
-    static let appName = "Notepad"
+    static let appName = "Not Notepad"
 
     static func build() -> NSMenu {
         let main = NSMenu()

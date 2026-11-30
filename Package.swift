@@ -2,11 +2,11 @@
 import PackageDescription
 
 let package = Package(
-    name: "Notepad",
+    name: "NotNotepad",
     platforms: [.macOS(.v14)],
     targets: [
         .target(name: "NotepadCore"),
-        .executableTarget(name: "Notepad", dependencies: ["NotepadCore"]),
+        .executableTarget(name: "NotNotepad", dependencies: ["NotepadCore"]),
         .testTarget(name: "NotepadCoreTests", dependencies: ["NotepadCore"]),
     ],
     swiftLanguageModes: [.v5]
