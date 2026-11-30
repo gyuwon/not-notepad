@@ -1,0 +1,17 @@
+# Changelog
+
+Notable changes to Not Notepad. Versions follow [Semantic Versioning](https://semver.org); each one is a `v`-prefixed git tag and a GitHub Release.
+
+## [Unreleased]
+
+## [0.1.0] - 2026-11-30
+
+The first release: a macOS text editor that works like Windows Notepad.
+
+- Opens any file as text, detecting the encoding (UTF-8 with or without BOM, UTF-16 LE/BE, ANSI) and line ending (CRLF, LF, CR) and keeping both on save. Both can be changed from the status bar.
+- Word wrap, zoom, status bar, Go To, Time/Date (F5), `.LOG` files, find and replace, page setup and printing.
+- Tabs, with every window and tab, including unsaved text, restored on the next launch. Quitting never asks to save.
+- Unsaved tabs are titled after their first line.
+- A Windows-style Font dialog with OK and Cancel.
+- Files dropped on a window open in tabs; any file can be dropped on the Dock icon.
+- `scripts/install.sh` installs the app into /Applications. Versions come from git tags.

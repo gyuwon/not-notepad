@@ -5,7 +5,7 @@ A macOS text editor that works like Windows Notepad. As the name says, it is not
 ## Build and run
 
 ```sh
-scripts/build-app.sh          # builds "build/Not Notepad.app" (release)
+scripts/build-app.sh          # builds "build/Not Notepad.app" (release; add --universal for arm64 + x86_64)
 open "build/Not Notepad.app"
 scripts/install.sh            # builds, installs into /Applications and opens it (ad-hoc signed)
 scripts/test.sh               # runs the core logic tests
@@ -15,6 +15,14 @@ swift run                     # runs without an app bundle (for development)
 Requires macOS 14 or later.
 
 `scripts/install.sh` quits a running copy first (its session is saved), then replaces `/Applications/Not Notepad.app`. To install somewhere else, pass a folder, as in `scripts/install.sh ~/Applications`. The app is ad-hoc signed, so it opens without a prompt on the Mac that built it, but Gatekeeper warns about it on other Macs.
+
+## Versions and releases
+
+Versions follow [Semantic Versioning](https://semver.org) and come from git tags (`v0.1.0`). `scripts/build-app.sh` stamps the app with the tag, or with something like `0.1.0-3-gabc1234` for commits after it (`-dirty` with uncommitted changes); the build number is the commit count. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+To release, add a `## [x.y.z]` section to CHANGELOG.md, push it to `main`, and run `scripts/release.sh x.y.z`. It tags `main`, builds a universal app, and publishes a GitHub Release with `Not-Notepad-x.y.z.zip` and the section's notes. Release builds are ad-hoc signed, so macOS asks for **Open Anyway** on first launch.
+
+## Testing
 
 With only the Command Line Tools installed, `swift test` sometimes fails because it cannot find the swift-testing macro plugin (`plugin for module 'TestingMacros' not found`). `scripts/test.sh` passes the plugin path explicitly to avoid this. With Xcode installed, plain `swift test` works too.
 
@@ -60,7 +68,7 @@ These follow macOS conventions.
 
 - `Sources/NotepadCore`: logic independent of the UI, such as encoding detection and conversion, line endings, line and column math, time/date strings, zoom steps, temporary titles, font dialog parsing, and the session model and store. Tested in `Tests/NotepadCoreTests`.
 - `Sources/NotNotepad`: the AppKit app, with `TextDocument` (NSDocument), `EditorViewController` (TextKit 1 text view), `StatusBarView`, `FontDialog`, `MainMenu`, `AppDelegate` and `SessionManager` (saves and restores the session).
-- `Resources/Info.plist`, `scripts/build-app.sh`, `scripts/install.sh`: the `.app` bundle, its build and its installation.
+- `Resources/Info.plist`, `scripts/build-app.sh`, `scripts/install.sh`, `scripts/release.sh`: the `.app` bundle, its build, installation and release.
 - `scripts/make-icon.swift`: draws the app icon in code and builds `Resources/AppIcon.icns` (`swift scripts/make-icon.swift Resources`). The artwork fills the canvas edge to edge so macOS 26 does not put it in a gray container; the system applies the rounded corners.
 
 ## Trademarks
