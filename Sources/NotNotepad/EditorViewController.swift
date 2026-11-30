@@ -4,6 +4,8 @@ import NotepadCore
 /// A text view that turns Command-scroll into zoom, like Ctrl+wheel in Notepad.
 final class EditorTextView: NSTextView {
     var onZoomStep: ((Int) -> Void)?
+    /// Called with the files dropped on the text view, which open instead of being inserted.
+    var onDropFiles: (([URL]) -> Void)?
     private var pendingZoomDelta: CGFloat = 0
 
     override func scrollWheel(with event: NSEvent) {
@@ -17,6 +19,41 @@ final class EditorTextView: NSTextView {
             onZoomStep?(pendingZoomDelta > 0 ? 1 : -1)
             pendingZoomDelta = 0
         }
+    }
+
+    // MARK: Dropping files
+
+    override var acceptableDragTypes: [NSPasteboard.PasteboardType] {
+        super.acceptableDragTypes + [.fileURL]
+    }
+
+    /// Files in a drag; empty for text, web links and other drags, which the text view handles.
+    private func droppedFiles(_ sender: NSDraggingInfo) -> [URL] {
+        let objects = sender.draggingPasteboard.readObjects(
+            forClasses: [NSURL.self],
+            options: [.urlReadingFileURLsOnly: true]
+        )
+        return objects as? [URL] ?? []
+    }
+
+    override func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation {
+        droppedFiles(sender).isEmpty ? super.draggingEntered(sender) : .copy
+    }
+
+    override func draggingUpdated(_ sender: NSDraggingInfo) -> NSDragOperation {
+        droppedFiles(sender).isEmpty ? super.draggingUpdated(sender) : .copy
+    }
+
+    override func performDragOperation(_ sender: NSDraggingInfo) -> Bool {
+        let files = droppedFiles(sender)
+        guard !files.isEmpty else { return super.performDragOperation(sender) }
+        onDropFiles?(files)
+        return true
+    }
+
+    override func concludeDragOperation(_ sender: NSDraggingInfo?) {
+        if let sender, !droppedFiles(sender).isEmpty { return }
+        super.concludeDragOperation(sender)
     }
 }
 
@@ -115,6 +152,7 @@ final class EditorViewController: NSViewController, NSTextViewDelegate, NSMenuIt
     private func configureTextView() {
         textView.delegate = self
         textView.onZoomStep = { [unowned self] in setZoom($0 > 0 ? Zoom.zoomedIn(zoom) : Zoom.zoomedOut(zoom)) }
+        textView.onDropFiles = { [unowned self] in openDroppedFiles($0) }
         textView.isRichText = false
         textView.importsGraphics = false
         textView.allowsUndo = true
@@ -156,6 +194,33 @@ final class EditorViewController: NSViewController, NSTextViewDelegate, NSMenuIt
 
     func textViewDidChangeSelection(_ notification: Notification) {
         refreshStatus()
+    }
+
+    /// Opens dropped files in tabs, like dropping files on Windows Notepad. A blank untitled
+    /// tab is replaced by the first file instead of being left behind.
+    private func openDroppedFiles(_ urls: [URL]) {
+        let files = urls.filter { !$0.hasDirectoryPath }
+        guard !files.isEmpty else {
+            NSSound.beep()
+            return
+        }
+        var blankTab: TextDocument? = isBlankUntitled ? document : nil
+        for url in files {
+            NSDocumentController.shared.openDocument(withContentsOf: url, display: true) { opened, _, error in
+                if opened != nil, let blank = blankTab {
+                    blankTab = nil
+                    blank.close()
+                }
+                if let error, (error as NSError).code != NSUserCancelledError {
+                    NSApp.presentError(error)
+                }
+            }
+        }
+    }
+
+
+    private var isBlankUntitled: Bool {
+        document.fileURL == nil && !document.isDocumentEdited && textView.string.isEmpty
     }
 
     func textDidChange(_ notification: Notification) {

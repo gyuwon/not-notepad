@@ -44,6 +44,7 @@ With only the Command Line Tools installed, `swift test` sometimes fails because
 - **Temporary titles**: like Windows 11 Notepad, an unsaved new document is titled after its first line (up to 50 characters), or "Untitled" when that line is blank. The save dialog suggests the same title plus `.txt` as the file name.
 - **Font dialog**: like Windows Notepad, it has font, style and size lists with a sample, and changes apply only on OK. Typing in a field picks the matching row, and ↑/↓ move through the list. Sizes not in the list (1 to 1638, decimals allowed) can be typed.
 - Tab stops are 8 spaces wide. Font, word wrap and status bar settings are remembered; zoom is per window.
+- **Drag and drop**: drop files on a window to open them in tabs, as in Windows Notepad. A blank untitled tab is replaced by the first file. Files can also be dropped on the Dock icon, and any file can be opened with the app from Finder.
 - Any file opens as text. Nothing is saved automatically; files are written only when you save.
 
 ## Differences from Windows Notepad

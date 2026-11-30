@@ -48,6 +48,21 @@
 			<key>NSDocumentClass</key>
 			<string>TextDocument</string>
 		</dict>
+		<dict>
+			<!-- Any other file can be dropped on the Dock icon or opened with the app, as in Notepad. -->
+			<key>CFBundleTypeName</key>
+			<string>Any File</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>None</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>NSDocumentClass</key>
+			<string>TextDocument</string>
+		</dict>
 	</array>
 </dict>
 </plist>
