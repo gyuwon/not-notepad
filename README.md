@@ -7,11 +7,14 @@ A macOS text editor that works like Windows Notepad. As the name says, it is not
 ```sh
 scripts/build-app.sh          # builds "build/Not Notepad.app" (release)
 open "build/Not Notepad.app"
+scripts/install.sh            # builds, installs into /Applications and opens it (ad-hoc signed)
 scripts/test.sh               # runs the core logic tests
 swift run                     # runs without an app bundle (for development)
 ```
 
 Requires macOS 14 or later.
+
+`scripts/install.sh` quits a running copy first (its session is saved), then replaces `/Applications/Not Notepad.app`. To install somewhere else, pass a folder, as in `scripts/install.sh ~/Applications`. The app is ad-hoc signed, so it opens without a prompt on the Mac that built it, but Gatekeeper warns about it on other Macs.
 
 With only the Command Line Tools installed, `swift test` sometimes fails because it cannot find the swift-testing macro plugin (`plugin for module 'TestingMacros' not found`). `scripts/test.sh` passes the plugin path explicitly to avoid this. With Xcode installed, plain `swift test` works too.
 
@@ -56,7 +59,7 @@ These follow macOS conventions.
 
 - `Sources/NotepadCore`: logic independent of the UI, such as encoding detection and conversion, line endings, line and column math, time/date strings, zoom steps, temporary titles, font dialog parsing, and the session model and store. Tested in `Tests/NotepadCoreTests`.
 - `Sources/NotNotepad`: the AppKit app, with `TextDocument` (NSDocument), `EditorViewController` (TextKit 1 text view), `StatusBarView`, `FontDialog`, `MainMenu`, `AppDelegate` and `SessionManager` (saves and restores the session).
-- `Resources/Info.plist`, `scripts/build-app.sh`: the `.app` bundle and its build.
+- `Resources/Info.plist`, `scripts/build-app.sh`, `scripts/install.sh`: the `.app` bundle, its build and its installation.
 - `scripts/make-icon.swift`: draws the app icon in code and builds `Resources/AppIcon.icns` (`swift scripts/make-icon.swift Resources`). The artwork fills the canvas edge to edge so macOS 26 does not put it in a gray container; the system applies the rounded corners.
 
 ## Trademarks
