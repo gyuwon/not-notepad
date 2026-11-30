@@ -1,7 +1,7 @@
 import AppKit
 import NotepadCore
 
-final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, NSFontChanging {
+final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     /// The previous session, read at launch and restored once launching finishes.
     private var pendingSession: Session?
 
@@ -55,20 +55,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
         Settings.shared.showStatusBar.toggle()
     }
 
-    @objc func chooseFont(_ sender: Any?) {
-        let fontManager = NSFontManager.shared
-        fontManager.target = self
-        fontManager.setSelectedFont(Settings.shared.font, isMultiple: false)
-        fontManager.orderFrontFontPanel(sender)
-    }
-
-    func changeFont(_ sender: NSFontManager?) {
-        let fontManager = sender ?? .shared
-        Settings.shared.font = fontManager.convert(Settings.shared.font)
-    }
-
-    func validModesForFontPanel(_ fontPanel: NSFontPanel) -> NSFontPanel.ModeMask {
-        [.collection, .face, .size]
+    @MainActor @objc func chooseFont(_ sender: Any?) {
+        FontDialog.show(font: Settings.shared.font, for: NSApp.keyWindow) { font in
+            Settings.shared.font = font
+        }
     }
 
     func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {

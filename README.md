@@ -39,6 +39,7 @@ With only the Command Line Tools installed, `swift test` sometimes fails because
 - **`.LOG`**: opening a file whose first line is `.LOG` appends the current time and date.
 - **Session restore**: like Windows 11 Notepad, quitting never asks to save. Open windows and tabs, including unsaved text, encoding, line ending, caret position and zoom, come back on the next launch. The session is also saved shortly after each edit, so text survives a crash. Closing the last window with the close button works like quitting and keeps every tab. Close Tab (⌘W), and the close button while other windows are open, ask about unsaved changes like closing a tab in Windows. The session file is `~/Library/Application Support/io.github.gyuwon.notepad/Session/session.json`.
 - **Temporary titles**: like Windows 11 Notepad, an unsaved new document is titled after its first line (up to 50 characters), or "Untitled" when that line is blank. The save dialog suggests the same title plus `.txt` as the file name.
+- **Font dialog**: like Windows Notepad, it has font, style and size lists with a sample, and changes apply only on OK. Typing in a field picks the matching row, and ↑/↓ move through the list. Sizes not in the list (1 to 1638, decimals allowed) can be typed.
 - Tab stops are 8 spaces wide. Font, word wrap and status bar settings are remembered; zoom is per window.
 - Any file opens as text. Nothing is saved automatically; files are written only when you save.
 
@@ -53,7 +54,7 @@ These follow macOS conventions.
 
 ## Structure
 
-- `Sources/NotepadCore`: logic independent of the UI, such as encoding detection and conversion, line endings, line and column math, time/date strings, zoom steps, temporary titles, and the session model and store. Tested in `Tests/NotepadCoreTests`.
-- `Sources/Notepad`: the AppKit app, with `TextDocument` (NSDocument), `EditorViewController` (TextKit 1 text view), `StatusBarView`, `MainMenu`, `AppDelegate` and `SessionManager` (saves and restores the session).
+- `Sources/NotepadCore`: logic independent of the UI, such as encoding detection and conversion, line endings, line and column math, time/date strings, zoom steps, temporary titles, font dialog parsing, and the session model and store. Tested in `Tests/NotepadCoreTests`.
+- `Sources/Notepad`: the AppKit app, with `TextDocument` (NSDocument), `EditorViewController` (TextKit 1 text view), `StatusBarView`, `FontDialog`, `MainMenu`, `AppDelegate` and `SessionManager` (saves and restores the session).
 - `Resources/Info.plist`, `scripts/build-app.sh`: the `.app` bundle and its build.
 - `scripts/make-icon.swift`: draws the app icon in code and builds `Resources/AppIcon.icns` (`swift scripts/make-icon.swift Resources`). The artwork fills the canvas edge to edge so macOS 26 does not put it in a gray container; the system applies the rounded corners.
