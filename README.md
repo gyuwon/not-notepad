@@ -2,6 +2,11 @@
 
 A macOS text editor that works like Windows Notepad. As the name says, it is not Windows Notepad. It is built with AppKit and needs only the Command Line Tools, not Xcode.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/window-dark.png">
+  <img src="docs/images/window-light.png" alt="A Not Notepad window with three tabs and the status bar" width="760">
+</picture>
+
 ## Build and run
 
 ```sh
@@ -51,6 +56,9 @@ With only the Command Line Tools installed, `swift test` sometimes fails because
 - **Session restore**: like Windows 11 Notepad, quitting never asks to save. Open windows and tabs, including unsaved text, encoding, line ending, caret position and zoom, come back on the next launch. The session is also saved shortly after each edit, so text survives a crash. Closing the last window with the close button works like quitting and keeps every tab. Close Tab (⌘W), and the close button while other windows are open, ask about unsaved changes like closing a tab in Windows. The session file is `~/Library/Application Support/io.github.gyuwon.notnotepad/Session/session.json`.
 - **Temporary titles**: like Windows 11 Notepad, an unsaved new document is titled after its first line (up to 50 characters), or "Untitled" when that line is blank. The save dialog suggests the same title plus `.txt` as the file name.
 - **Font dialog**: like Windows Notepad, it has font, style and size lists with a sample, and changes apply only on OK. Typing in a field picks the matching row, and ↑/↓ move through the list. Sizes not in the list (1 to 1638, decimals allowed) can be typed.
+
+  <img src="docs/images/font-dialog.png" alt="The Font dialog with font, style and size lists, a sample and OK and Cancel buttons" width="560">
+
 - Tab stops are 8 spaces wide. Font, word wrap and status bar settings are remembered; zoom is per window.
 - **Drag and drop**: drop files on a window to open them in tabs, as in Windows Notepad. A blank untitled tab is replaced by the first file. Files can also be dropped on the Dock icon, and any file can be opened with the app from Finder.
 - Any file opens as text. Nothing is saved automatically; files are written only when you save.
