@@ -1,0 +1,80 @@
+import AppKit
+
+final class EditorWindowController: NSWindowController, NSWindowDelegate {
+    static let tabbingIdentifier = "NotepadDocument"
+
+    init(document: TextDocument) {
+        let window = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 800, height: 600),
+            styleMask: [.titled, .closable, .miniaturizable, .resizable],
+            backing: .buffered,
+            defer: false
+        )
+        window.minSize = NSSize(width: 320, height: 200)
+        // Like Windows 11 Notepad, new documents open as tabs.
+        window.tabbingMode = .preferred
+        window.tabbingIdentifier = Self.tabbingIdentifier
+        // SessionManager restores windows and tabs itself.
+        window.isRestorable = false
+
+        let editor = EditorViewController(document: document)
+        window.contentViewController = editor
+        window.setContentSize(NSSize(width: 800, height: 600))
+        document.editor = editor
+
+        super.init(window: window)
+        shouldCascadeWindows = true
+        window.delegate = self
+        window.center()
+
+        // The close button closes the whole window, as in Windows 11 Notepad.
+        // performClose: clicks this button too, so Close Tab (⌘W) uses closeTab: instead.
+        if let closeButton = window.standardWindowButton(.closeButton) {
+            closeButton.target = self
+            closeButton.action = #selector(closeButtonClicked(_:))
+        }
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
+
+    /// When this is the last window, quit without asking: every tab, saved or not, is kept in
+    /// the session and comes back on the next launch. With other windows still open the app
+    /// keeps running, so close only the current tab and ask about unsaved changes.
+    @objc private func closeButtonClicked(_ sender: Any?) {
+        guard let window else { return }
+        let group = window.tabbedWindows ?? [window]
+        let hasOtherWindows = NSDocumentController.shared.documents.contains { document in
+            document.windowControllers.contains { controller in
+                controller.window.map { !group.contains($0) } ?? false
+            }
+        }
+        if hasOtherWindows {
+            closeTab(sender)
+        } else {
+            NSApp.terminate(sender)
+        }
+    }
+
+    /// Closes this tab, asking first when it has unsaved changes (File > Close Tab, ⌘W).
+    @objc func closeTab(_ sender: Any?) {
+        guard let document = document as? NSDocument else {
+            window?.close()
+            return
+        }
+        document.canClose(
+            withDelegate: self,
+            shouldClose: #selector(document(_:shouldClose:contextInfo:)),
+            contextInfo: nil
+        )
+    }
+
+    @objc private func document(_ document: NSDocument, shouldClose: Bool, contextInfo: UnsafeMutableRawPointer?) {
+        if shouldClose { document.close() }
+    }
+
+    /// Route the text view's undo to the document so edits mark it as changed.
+    func windowWillReturnUndoManager(_ window: NSWindow) -> UndoManager? {
+        document?.undoManager
+    }
+}

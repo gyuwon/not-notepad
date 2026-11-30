@@ -1,0 +1,59 @@
+# Notepad for macOS
+
+A macOS text editor that works like Windows Notepad. It is built with AppKit and needs only the Command Line Tools, not Xcode.
+
+## Build and run
+
+```sh
+scripts/build-app.sh          # builds build/Notepad.app (release)
+open build/Notepad.app
+scripts/test.sh               # runs the core logic tests
+swift run                     # runs without an app bundle (for development)
+```
+
+Requires macOS 14 or later.
+
+With only the Command Line Tools installed, `swift test` sometimes fails because it cannot find the swift-testing macro plugin (`plugin for module 'TestingMacros' not found`). `scripts/test.sh` passes the plugin path explicitly to avoid this. With Xcode installed, plain `swift test` works too.
+
+## Features
+
+| Menu | Items | Shortcuts |
+| --- | --- | --- |
+| File | New Tab / New Window | ⌘N / ⇧⌘N |
+| | Open… / Open Recent | ⌘O |
+| | Save / Save As… | ⌘S / ⇧⌘S |
+| | Page Setup… / Print… | ⇧⌘P / ⌘P |
+| | Close Tab | ⌘W |
+| Edit | Undo / Redo, Cut / Copy / Paste / Delete | ⌘Z / ⇧⌘Z … |
+| | Find… / Find Next / Find Previous | ⌘F / ⌘G, F3 / ⇧⌘G, ⇧F3 |
+| | Replace… | ⌥⌘F |
+| | Go To… | ⌘L |
+| | Select All / Time/Date | ⌘A / F5 |
+| Format | Word Wrap / Font… | — / ⌘T |
+| View | Zoom In / Zoom Out / Restore Default Zoom | ⌘+ / ⌘- / ⌘0, ⌘-scroll |
+| | Status Bar | |
+
+- **Encoding**: detected on open by checking for a BOM, then UTF-8, then falling back to ANSI (Windows-1252). Files can be saved as UTF-8, UTF-8 with BOM, UTF-16 LE/BE or ANSI.
+- **Line endings**: CRLF, LF and CR are detected and kept on save.
+- **Status bar**: line and column, zoom, line ending and encoding. Click the line ending or encoding to change the format the file is saved in (undoable).
+- **`.LOG`**: opening a file whose first line is `.LOG` appends the current time and date.
+- **Session restore**: like Windows 11 Notepad, quitting never asks to save. Open windows and tabs, including unsaved text, encoding, line ending, caret position and zoom, come back on the next launch. The session is also saved shortly after each edit, so text survives a crash. Closing the last window with the close button works like quitting and keeps every tab. Close Tab (⌘W), and the close button while other windows are open, ask about unsaved changes like closing a tab in Windows. The session file is `~/Library/Application Support/io.github.gyuwon.notepad/Session/session.json`.
+- **Temporary titles**: like Windows 11 Notepad, an unsaved new document is titled after its first line (up to 50 characters), or "Untitled" when that line is blank. The save dialog suggests the same title plus `.txt` as the file name.
+- Tab stops are 8 spaces wide. Font, word wrap and status bar settings are remembered; zoom is per window.
+- Any file opens as text. Nothing is saved automatically; files are written only when you save.
+
+## Differences from Windows Notepad
+
+These follow macOS conventions.
+
+- Shortcuts use ⌘ instead of Ctrl. Replace is ⌥⌘F because ⌘H hides the app.
+- Find and replace use the macOS find bar instead of separate dialogs.
+- Tabs are native macOS window tabs. New documents default to LF line endings.
+- Closing the last tab with ⌘W keeps the app running (closing the last window with the close button quits).
+
+## Structure
+
+- `Sources/NotepadCore`: logic independent of the UI, such as encoding detection and conversion, line endings, line and column math, time/date strings, zoom steps, temporary titles, and the session model and store. Tested in `Tests/NotepadCoreTests`.
+- `Sources/Notepad`: the AppKit app, with `TextDocument` (NSDocument), `EditorViewController` (TextKit 1 text view), `StatusBarView`, `MainMenu`, `AppDelegate` and `SessionManager` (saves and restores the session).
+- `Resources/Info.plist`, `scripts/build-app.sh`: the `.app` bundle and its build.
+- `scripts/make-icon.swift`: draws the app icon in code and builds `Resources/AppIcon.icns` (`swift scripts/make-icon.swift Resources`). The artwork fills the canvas edge to edge so macOS 26 does not put it in a gray container; the system applies the rounded corners.
