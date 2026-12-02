@@ -17,7 +17,7 @@ final class SessionManager {
         store = SessionStore(directory: support.appendingPathComponent("io.github.gyuwon.notnotepad/Session"))
 
         let center = NotificationCenter.default
-        for name in [NSWindow.willCloseNotification, NSWindow.didBecomeKeyNotification, NSWindow.didEndLiveResizeNotification] {
+        for name in [NSWindow.willCloseNotification, NSWindow.didBecomeKeyNotification, NSWindow.didEndLiveResizeNotification, NSWindow.didMoveNotification] {
             center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
                 self?.scheduleSave()
             }
@@ -97,7 +97,9 @@ final class SessionManager {
                 if let previous = windows.last {
                     previous.addTabbedWindow(window, ordered: .above)
                 } else {
-                    if let frame = state.frame { window.setFrame(NSRectFromString(frame), display: false) }
+                    if let frame = state.frame {
+                        window.setFrame(WindowFrame.fit(NSRectFromString(frame), in: NSScreen.screens.map(\.visibleFrame)), display: false)
+                    }
                     // Open as its own window rather than as a tab of an earlier restored window.
                     window.tabbingMode = .disallowed
                     controller.showWindow(nil)

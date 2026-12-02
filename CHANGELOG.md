@@ -4,6 +4,14 @@ Notable changes to Not Notepad. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+### Added
+
+- New windows open where the last window was moved or resized to.
+
+### Fixed
+
+- A window saved on a display that is no longer connected opens on a screen that is.
+
 ## [0.2.0] - 2026-12-02
 
 ### Added

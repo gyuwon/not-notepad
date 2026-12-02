@@ -10,6 +10,7 @@ final class Settings {
         static let fontSize = "FontSize"
         static let wordWrap = "WordWrap"
         static let showStatusBar = "ShowStatusBar"
+        static let windowFrame = "WindowFrame"
     }
 
     private let defaults = UserDefaults.standard
@@ -40,6 +41,13 @@ final class Settings {
     var showStatusBar: Bool {
         get { defaults.object(forKey: Key.showStatusBar) as? Bool ?? true }
         set { defaults.set(newValue, forKey: Key.showStatusBar); notify() }
+    }
+
+    /// Where the last window was moved or resized to; new windows open there, as in Windows Notepad.
+    /// Nothing observes it, so it does not post didChange.
+    var windowFrame: NSRect? {
+        get { defaults.string(forKey: Key.windowFrame).map(NSRectFromString) }
+        set { defaults.set(newValue.map(NSStringFromRect), forKey: Key.windowFrame) }
     }
 
     private func notify() {
