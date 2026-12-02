@@ -19,6 +19,8 @@ enum MainMenu {
         let menu = NSMenu(title: appName)
         menu.addItem(item("About \(appName)", #selector(NSApplication.orderFrontStandardAboutPanel(_:)), ""))
         menu.addItem(.separator())
+        menu.addItem(item("Open at Login", #selector(AppDelegate.toggleOpenAtLogin(_:)), ""))
+        menu.addItem(.separator())
         let services = NSMenu(title: "Services")
         NSApp.servicesMenu = services
         menu.addItem(submenu(services))

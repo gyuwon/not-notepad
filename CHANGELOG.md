@@ -4,6 +4,9 @@ Notable changes to Not Notepad. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+- ⇧⌘Space brings Not Notepad to the front from any app, or hides it when it is already in front.
+- Open at Login in the app menu starts the app hidden when you log in.
+
 ## [0.1.0] - 2026-11-30
 
 The first release: a macOS text editor that works like Windows Notepad.

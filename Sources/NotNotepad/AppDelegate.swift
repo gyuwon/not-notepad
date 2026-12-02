@@ -1,9 +1,13 @@
 import AppKit
+import Carbon.HIToolbox
 import NotepadCore
+import ServiceManagement
 
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     /// The previous session, read at launch and restored once launching finishes.
     private var pendingSession: Session?
+    /// ⇧⌘Space from any app brings Not Notepad to the front, or hides it if it is already there.
+    private var showHideHotKey: GlobalHotKey?
 
     func applicationWillFinishLaunching(_ notification: Notification) {
         // The first NSDocumentController created becomes the shared one.
@@ -20,7 +24,65 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
                 NSDocumentController.shared.newDocument(nil)
             }
         }
-        NSApp.activate()
+        showHideHotKey = GlobalHotKey(keyCode: kVK_Space, modifiers: shiftKey | cmdKey) { [weak self] in
+            self?.toggleFrontmost()
+        }
+        // Started at login, stay in the background until the shortcut or the Dock brings the app up.
+        if launchedAsLoginItem {
+            NSApp.hide(nil)
+        } else {
+            NSApp.activate()
+        }
+    }
+
+    private var launchedAsLoginItem: Bool {
+        guard let event = NSAppleEventManager.shared().currentAppleEvent else { return false }
+        return event.eventID == kAEOpenApplication
+            && event.paramDescriptor(forKeyword: keyAEPropData)?.enumCodeValue == keyAELaunchedAsLogInItem
+    }
+
+    // MARK: Show and hide
+
+    /// Hides the app when it is in front; otherwise brings its window forward,
+    /// opening a new tab if every window has been closed.
+    private func toggleFrontmost() {
+        if NSApp.isActive, !NSApp.isHidden, NSApp.keyWindow != nil {
+            NSApp.hide(nil)
+            return
+        }
+        NSApp.unhide(nil)
+        let windows = NSApp.orderedWindows.filter { $0.windowController?.document != nil }
+        if let window = windows.first(where: \.isVisible) ?? windows.first {
+            if window.isMiniaturized { window.deminiaturize(nil) }
+            window.makeKeyAndOrderFront(nil)
+        } else {
+            NSDocumentController.shared.newDocument(nil)
+        }
+        // NSApp.activate() is cooperative since macOS 14: it fails unless the app in
+        // front gives way, and some (Microsoft Edge, for one) do not. Opening the app
+        // through Launch Services, as the Dock and Finder do, always brings it forward.
+        let configuration = NSWorkspace.OpenConfiguration()
+        configuration.activates = true
+        NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: configuration)
+    }
+
+    // MARK: App menu
+
+    @objc func toggleOpenAtLogin(_ sender: Any?) {
+        let service = SMAppService.mainApp
+        do {
+            if service.status == .enabled {
+                try service.unregister()
+            } else {
+                try service.register()
+            }
+        } catch {
+            NSApp.presentError(error)
+        }
+        // macOS may ask the user to allow the login item first.
+        if service.status == .requiresApproval {
+            SMAppService.openSystemSettingsLoginItems()
+        }
     }
 
     /// Skip the blank document when a session is being restored or tabs are already open.
@@ -67,6 +129,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             menuItem.state = Settings.shared.wordWrap ? .on : .off
         case #selector(toggleStatusBar(_:)):
             menuItem.state = Settings.shared.showStatusBar ? .on : .off
+        case #selector(toggleOpenAtLogin(_:)):
+            menuItem.state = SMAppService.mainApp.status == .enabled ? .on : .off
         default:
             break
         }
