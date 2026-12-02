@@ -6,7 +6,7 @@ import ServiceManagement
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     /// The previous session, read at launch and restored once launching finishes.
     private var pendingSession: Session?
-    /// ⇧⌘Space from any app brings Not Notepad to the front, or hides it if it is already there.
+    /// ⇧⌘J from any app brings Not Notepad to the front, or hides it if it is already there.
     private var showHideHotKey: GlobalHotKey?
 
     func applicationWillFinishLaunching(_ notification: Notification) {
@@ -24,7 +24,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
                 NSDocumentController.shared.newDocument(nil)
             }
         }
-        showHideHotKey = GlobalHotKey(keyCode: kVK_Space, modifiers: shiftKey | cmdKey) { [weak self] in
+        showHideHotKey = GlobalHotKey(keyCode: kVK_ANSI_J, modifiers: shiftKey | cmdKey) { [weak self] in
             self?.toggleFrontmost()
         }
         // Started at login, stay in the background until the shortcut or the Dock brings the app up.

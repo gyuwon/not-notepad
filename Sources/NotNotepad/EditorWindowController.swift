@@ -67,7 +67,7 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate {
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
     /// When this is the last window, put it away without asking: the app hides and keeps
-    /// running, with every tab, saved or not, intact, so ⇧⌘Space, the Dock or ⌘Tab brings
+    /// running, with every tab, saved or not, intact, so ⇧⌘J, the Dock or ⌘Tab brings
     /// it back. Quit (⌘Q) ends the app and keeps the tabs in the session. With other windows
     /// still open, close only the current tab and ask about unsaved changes.
     @objc private func closeButtonClicked(_ sender: Any?) {
