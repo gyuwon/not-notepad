@@ -62,7 +62,7 @@ With only the Command Line Tools installed, `swift test` sometimes fails because
 - Tab stops are 8 spaces wide. Font, word wrap and status bar settings are remembered; zoom is per window.
 - **Window position**: like Windows Notepad, a new window opens where the last one was moved or resized to, a step down and right of any window already there. A position on a display that is no longer connected is moved onto a screen that is.
 - **Drag and drop**: drop files on a window to open them in tabs, as in Windows Notepad. A blank untitled tab is replaced by the first file. Files can also be dropped on the Dock icon, and any file can be opened with the app from Finder.
-- **Show and hide from anywhere**: ⇧⌘J brings Not Notepad to the front from any app, opening a new tab if every window is closed; pressed again while it is in front, it hides the app and returns to the previous one. The shortcut works while the app is running, so **Open at Login** in the app menu starts it hidden when you log in.
+- **Show and hide from anywhere**: ⇧⌘J brings Not Notepad to the front from any app, opening a new tab if every window is closed; pressed again while it is in front, it hides the app and returns to the previous one. The shortcut works while the app is running, so the first launch offers to open it at login, and **Open at Login** in the app menu changes that later. Opened at login, it starts hidden.
 - Any file opens as text. Nothing is saved automatically; files are written only when you save.
 
 ## Differences from Windows Notepad

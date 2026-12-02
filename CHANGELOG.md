@@ -4,6 +4,10 @@ Notable changes to Not Notepad. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+### Added
+
+- The first launch offers, once, to open the app at login, so the ⇧⌘J shortcut is always ready.
+
 ## [0.3.1] - 2026-12-02
 
 ### Changed

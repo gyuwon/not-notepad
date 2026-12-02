@@ -11,6 +11,7 @@ final class Settings {
         static let wordWrap = "WordWrap"
         static let showStatusBar = "ShowStatusBar"
         static let windowFrame = "WindowFrame"
+        static let askedToOpenAtLogin = "AskedToOpenAtLogin"
     }
 
     private let defaults = UserDefaults.standard
@@ -48,6 +49,12 @@ final class Settings {
     var windowFrame: NSRect? {
         get { defaults.string(forKey: Key.windowFrame).map(NSRectFromString) }
         set { defaults.set(newValue.map(NSStringFromRect), forKey: Key.windowFrame) }
+    }
+
+    /// Whether the first-launch question about opening at login has been asked, so it is asked once.
+    var askedToOpenAtLogin: Bool {
+        get { defaults.bool(forKey: Key.askedToOpenAtLogin) }
+        set { defaults.set(newValue, forKey: Key.askedToOpenAtLogin) }
     }
 
     private func notify() {

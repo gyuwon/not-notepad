@@ -32,6 +32,28 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             NSApp.hide(nil)
         } else {
             NSApp.activate()
+            DispatchQueue.main.async { self.askToOpenAtLoginOnce() }
+        }
+    }
+
+    /// The shortcut only works while the app runs, so offer, once, to open it at login.
+    private func askToOpenAtLoginOnce() {
+        guard !Settings.shared.askedToOpenAtLogin else { return }
+        Settings.shared.askedToOpenAtLogin = true
+        guard SMAppService.mainApp.status != .enabled else { return }
+
+        let alert = NSAlert()
+        alert.messageText = "Open Not Notepad when you log in?"
+        alert.informativeText = "Then ⇧⌘J brings it up from any app at any time. You can change this later with Open at Login in the \(MainMenu.appName) menu."
+        alert.addButton(withTitle: "Open at Login")
+        alert.addButton(withTitle: "Not Now")
+        let handle: (NSApplication.ModalResponse) -> Void = { [weak self] response in
+            if response == .alertFirstButtonReturn { self?.toggleOpenAtLogin(nil) }
+        }
+        if let window = NSApp.keyWindow {
+            alert.beginSheetModal(for: window, completionHandler: handle)
+        } else {
+            handle(alert.runModal())
         }
     }
 
