@@ -4,6 +4,8 @@ Notable changes to Not Notepad. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-02
+
 ### Changed
 
 - The show and hide shortcut is now ⇧⌘J. ⇧⌘Space is Slack's shortcut for muting in a huddle, and pressing it did both.
