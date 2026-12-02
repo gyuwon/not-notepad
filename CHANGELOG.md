@@ -4,8 +4,14 @@ Notable changes to Not Notepad. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+### Added
+
 - ⇧⌘Space brings Not Notepad to the front from any app, or hides it when it is already in front.
 - Open at Login in the app menu starts the app hidden when you log in.
+
+### Changed
+
+- Closing the last window with the close button no longer quits the app. It keeps running in the background with every tab intact; Quit (⌘Q) ends it.
 
 ## [0.1.0] - 2026-11-30
 

@@ -38,9 +38,10 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    /// When this is the last window, quit without asking: every tab, saved or not, is kept in
-    /// the session and comes back on the next launch. With other windows still open the app
-    /// keeps running, so close only the current tab and ask about unsaved changes.
+    /// When this is the last window, put it away without asking: the app hides and keeps
+    /// running, with every tab, saved or not, intact, so ⇧⌘Space, the Dock or ⌘Tab brings
+    /// it back. Quit (⌘Q) ends the app and keeps the tabs in the session. With other windows
+    /// still open, close only the current tab and ask about unsaved changes.
     @objc private func closeButtonClicked(_ sender: Any?) {
         guard let window else { return }
         let group = window.tabbedWindows ?? [window]
@@ -52,7 +53,7 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate {
         if hasOtherWindows {
             closeTab(sender)
         } else {
-            NSApp.terminate(sender)
+            NSApp.hide(sender)
         }
     }
 
