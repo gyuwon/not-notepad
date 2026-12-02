@@ -4,6 +4,8 @@ Notable changes to Not Notepad. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-02
+
 ### Added
 
 - ⇧⌘Space brings Not Notepad to the front from any app, or hides it when it is already in front.
