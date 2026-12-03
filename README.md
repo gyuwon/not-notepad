@@ -35,6 +35,7 @@ With only the Command Line Tools installed, `swift test` sometimes fails because
 
 | Menu | Items | Shortcuts |
 | --- | --- | --- |
+| Not Notepad | Open at Login | |
 | File | New Tab / New Window | ⌘N / ⇧⌘N |
 | | Open… / Open Recent | ⌘O |
 | | Save / Save As… | ⌘S / ⇧⌘S |
@@ -48,6 +49,7 @@ With only the Command Line Tools installed, `swift test` sometimes fails because
 | Format | Word Wrap / Font… | — / ⌘T |
 | View | Zoom In / Zoom Out / Restore Default Zoom | ⌘+ / ⌘- / ⌘0, ⌘-scroll |
 | | Status Bar | |
+| *Any app* | Show / hide Not Notepad | ⇧⌘J |
 
 - **Encoding**: detected on open by checking for a BOM, then UTF-8, then falling back to ANSI (Windows-1252). Files can be saved as UTF-8, UTF-8 with BOM, UTF-16 LE/BE or ANSI.
 - **Line endings**: CRLF, LF and CR are detected and kept on save.
