@@ -24,6 +24,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
                 NSDocumentController.shared.newDocument(nil)
             }
         }
+        Updater.shared.start()
         showHideHotKey = GlobalHotKey(keyCode: kVK_ANSI_J, modifiers: shiftKey | cmdKey) { [weak self] in
             self?.toggleFrontmost()
         }
@@ -89,6 +90,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     }
 
     // MARK: App menu
+
+    @MainActor @objc func checkForUpdates(_ sender: Any?) {
+        Updater.shared.check(userInitiated: true)
+    }
 
     @objc func toggleOpenAtLogin(_ sender: Any?) {
         let service = SMAppService.mainApp

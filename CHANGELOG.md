@@ -4,6 +4,10 @@ Notable changes to Not Notepad. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+### Added
+
+- The app checks GitHub Releases after launch and once a day, and offers to install a newer version and relaunch. Check for Updates… in the app menu checks right away.
+
 ### Changed
 
 - Releases ship as a disk image (`Not-Notepad-x.y.z.dmg`) instead of a zip: open it and drag the app onto Applications.

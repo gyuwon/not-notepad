@@ -35,7 +35,7 @@ With only the Command Line Tools installed, `swift test` sometimes fails because
 
 | Menu | Items | Shortcuts |
 | --- | --- | --- |
-| Not Notepad | Open at Login | |
+| Not Notepad | Check for Updates… / Open at Login | |
 | File | New Tab / New Window | ⌘N / ⇧⌘N |
 | | Open… / Open Recent | ⌘O |
 | | Save / Save As… | ⌘S / ⇧⌘S |
@@ -65,6 +65,7 @@ With only the Command Line Tools installed, `swift test` sometimes fails because
 - **Window position**: like Windows Notepad, a new window opens where the last one was moved or resized to, a step down and right of any window already there. A position on a display that is no longer connected is moved onto a screen that is.
 - **Drag and drop**: drop files on a window to open them in tabs, as in Windows Notepad. A blank untitled tab is replaced by the first file. Files can also be dropped on the Dock icon, and any file can be opened with the app from Finder.
 - **Show and hide from anywhere**: ⇧⌘J brings Not Notepad to the front from any app, opening a new tab if every window is closed; pressed again while it is in front, it hides the app and returns to the previous one. The shortcut works while the app is running, so the first launch offers to open it at login, and **Open at Login** in the app menu changes that later. Opened at login, it starts hidden.
+- **Updates**: shortly after launch and once a day, the app checks GitHub Releases. When a newer version is out, it shows the changes and offers **Install and Relaunch**, **Later** or **Skip This Version**; installing downloads the release's disk image, checks that it holds Not Notepad at that version with an intact signature, replaces the app and opens it again with your tabs. **Check for Updates…** in the app menu checks right away. Builds made between releases (`0.4.0-3-gabc1234`) check only when asked.
 - Any file opens as text. Nothing is saved automatically; files are written only when you save.
 
 ## Differences from Windows Notepad
