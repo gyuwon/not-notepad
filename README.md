@@ -25,7 +25,7 @@ Requires macOS 14 or later.
 
 Versions follow [Semantic Versioning](https://semver.org) and come from git tags (`v0.1.0`). `scripts/build-app.sh` stamps the app with the tag, or with something like `0.1.0-3-gabc1234` for commits after it (`-dirty` with uncommitted changes); the build number is the commit count. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
-To release, add a `## [x.y.z]` section to CHANGELOG.md, push it to `main`, and run `scripts/release.sh x.y.z`. It tags `main`, builds a universal app, and publishes a GitHub Release with `Not-Notepad-x.y.z.zip` and the section's notes. Release builds are ad-hoc signed, so macOS asks for **Open Anyway** on first launch.
+To release, add a `## [x.y.z]` section to CHANGELOG.md, push it to `main`, and run `scripts/release.sh x.y.z`. It tags `main`, builds a universal app, and publishes a GitHub Release with `Not-Notepad-x.y.z.dmg` and the section's notes. `scripts/make-dmg.sh` makes the disk image, which holds the app and a shortcut to Applications to drag it onto. Release builds are ad-hoc signed, so macOS asks for **Open Anyway** on first launch.
 
 ## Testing
 

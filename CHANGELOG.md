@@ -4,6 +4,10 @@ Notable changes to Not Notepad. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+### Changed
+
+- Releases ship as a disk image (`Not-Notepad-x.y.z.dmg`) instead of a zip: open it and drag the app onto Applications.
+
 ## [0.4.0] - 2026-12-02
 
 ### Added

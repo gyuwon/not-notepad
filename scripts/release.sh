@@ -1,6 +1,7 @@
 #!/bin/bash
 # Releases a version: tags HEAD of main, builds a universal app, and publishes
-# a GitHub Release with the zipped app and the version's CHANGELOG.md notes.
+# a GitHub Release with the app in a disk image and the version's CHANGELOG.md
+# notes.
 # Usage: scripts/release.sh 0.2.0
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -11,7 +12,7 @@ if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
     exit 2
 fi
 tag="v$version"
-zip="build/Not-Notepad-$version.zip"
+dmg="build/Not-Notepad-$version.dmg"
 
 fail() { echo "$1" >&2; exit 1; }
 
@@ -39,13 +40,12 @@ git tag -a "$tag" -m "Not Notepad $version"
 # Drop the local tag if anything fails before it is pushed, so the release can be rerun.
 trap 'git tag -d "$tag" >/dev/null' ERR
 scripts/build-app.sh release --universal
-rm -f "$zip"
-ditto -c -k --keepParent "build/Not Notepad.app" "$zip"
+scripts/make-dmg.sh "$dmg" "Not Notepad $version"
 
 git push origin "$tag"
 trap - ERR
 
 install_note="
 ---
-**Install**: unzip and move \`Not Notepad.app\` to Applications. The app is ad-hoc signed, not notarized, so macOS blocks the first launch: open it, then choose **Open Anyway** in System Settings > Privacy & Security. Requires macOS 14 or later (Apple silicon or Intel)."
-gh release create "$tag" "$zip" --title "Not Notepad $version" --notes "$notes$install_note"
+**Install**: open the disk image and drag \`Not Notepad\` onto \`Applications\`. The app is ad-hoc signed, not notarized, so macOS blocks the first launch: open it, then choose **Open Anyway** in System Settings > Privacy & Security. Requires macOS 14 or later (Apple silicon or Intel)."
+gh release create "$tag" "$dmg" --title "Not Notepad $version" --notes "$notes$install_note"
