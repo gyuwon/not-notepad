@@ -7,7 +7,15 @@ A macOS text editor that works like Windows Notepad. As the name says, it is not
   <img src="docs/images/window-light.png" alt="A Not Notepad window with three tabs and the status bar" width="760">
 </picture>
 
-## Build and run
+## Install
+
+1. Download `Not-Notepad-x.y.z.dmg` from the [latest release](https://github.com/gyuwon/not-notepad/releases/latest).
+2. Open it and drag **Not Notepad** onto **Applications**.
+3. Open Not Notepad. The app is ad-hoc signed, not notarized, so macOS blocks the first launch: choose **Open Anyway** in System Settings > Privacy & Security, then open it again.
+
+Requires macOS 14 or later, on Apple silicon or Intel. The app offers to open at login so ⇧⌘J can bring it up from any app, and tells you when a new version is out (see [Updates](#features)).
+
+## Build from source
 
 ```sh
 scripts/build-app.sh          # builds "build/Not Notepad.app" (release; add --universal for arm64 + x86_64)
@@ -16,8 +24,6 @@ scripts/install.sh            # builds, installs into /Applications and opens it
 scripts/test.sh               # runs the core logic tests
 swift run                     # runs without an app bundle (for development)
 ```
-
-Requires macOS 14 or later.
 
 `scripts/install.sh` quits a running copy first (its session is saved), then replaces `/Applications/Not Notepad.app`. To install somewhere else, pass a folder, as in `scripts/install.sh ~/Applications`. The app is ad-hoc signed, so it opens without a prompt on the Mac that built it, but Gatekeeper warns about it on other Macs.
 
