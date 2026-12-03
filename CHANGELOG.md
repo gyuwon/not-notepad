@@ -4,6 +4,8 @@ Notable changes to Not Notepad. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-02
+
 ### Added
 
 - The app checks GitHub Releases after launch and once a day, and offers to install a newer version and relaunch. Check for Updates… in the app menu checks right away.
