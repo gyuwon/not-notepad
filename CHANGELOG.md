@@ -4,6 +4,10 @@ Notable changes to Not Notepad. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+### Changed
+
+- Closing an unsaved tab with no text no longer asks to save, even if text was typed and deleted.
+
 ## [0.5.0] - 2026-12-02
 
 ### Added

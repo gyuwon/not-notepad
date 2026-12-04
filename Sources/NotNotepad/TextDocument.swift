@@ -46,6 +46,17 @@ final class TextDocument: NSDocument {
         return try encoding.encode(lineEnding.apply(to: text))
     }
 
+    /// An unsaved tab with no text has nothing to lose, so it closes without asking to save,
+    /// even after text was typed and deleted again. A file emptied this way still asks.
+    override func canClose(
+        withDelegate delegate: Any, shouldClose shouldCloseSelector: Selector?, contextInfo: UnsafeMutableRawPointer?
+    ) {
+        if fileURL == nil, isDocumentEdited, (editor?.text ?? loadedText).isEmpty {
+            updateChangeCount(.changeCleared)
+        }
+        super.canClose(withDelegate: delegate, shouldClose: shouldCloseSelector, contextInfo: contextInfo)
+    }
+
     override func updateChangeCount(_ change: NSDocument.ChangeType) {
         super.updateChangeCount(change)
         SessionManager.shared.scheduleSave()
